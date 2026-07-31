@@ -1,8 +1,11 @@
-﻿using System;
+﻿namespace Dsw2026Ej15.Domain;
 
-public class Class1
+public class Doctor : BaseEntity
 {
-	public Class1()
-	{
-	}
+    public string Name { get; set; } 
+    public string LicenseNumber { get; set; } 
+    public bool IsActive { get; set; } = true;
+    public Speciality Speciality { get; set; }
+    
+
 }

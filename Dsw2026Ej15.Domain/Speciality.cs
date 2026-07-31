@@ -1,8 +1,7 @@
-﻿using System;
+﻿namespace Dsw2026Ej15.Domain;
 
-public class Class1
+public class Speciality : BaseEntity
 {
-	public Class1()
-	{
-	}
+    public string Name { get; set; } 
+    public string Description { get; set; }
 }

@@ -1,6 +1,10 @@
 ﻿namespace Dsw2026Ej15.Domain;
 
-public class Class1
+
+public abstract class BaseEntity
 {
+       
+ public Guid Id { get; set; } = Guid.NewGuid(); 
 
 }
+
