@@ -4,16 +4,21 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+	  <OpenApiGenerateDocuments>false</OpenApiGenerateDocuments>
   </PropertyGroup>
 
   <ItemGroup>
+<<<<<<< HEAD:Dsw2026Ej15.Api/Dsw2026Ej15.Api.csproj
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+=======
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+>>>>>>> 79d73f87f3b4af5dc5d8a5b48ef9e1027f607892:Dsw2026Ej15/Dsw2026Ej15.Api/Dsw2026Ej15.Api/Dsw2026Ej15.Api.csproj
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Dsw2026Ej15.Domain\Dsw2026Ej15.Domain.csproj" />
     <ProjectReference Include="..\Dsw2026Ej15.Data\Dsw2026Ej15.Data.csproj" />
+    <ProjectReference Include="..\Dsw2026Ej15.Domain\Dsw2026Ej15.Domain.csproj" />
   </ItemGroup>
 
 </Project>
