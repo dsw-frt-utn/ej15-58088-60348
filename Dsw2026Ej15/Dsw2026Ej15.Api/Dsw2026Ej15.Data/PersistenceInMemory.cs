@@ -1,38 +1,53 @@
-﻿using System.Text.Json;
-using Dsw2026Ej15.Data.Dtos;
-using Dsw2026Ej15.Domain.Interfaces;
-using Dsw2026Ej15.Domain.Entities; 
+﻿using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Dsw2026Ej15.Domain;
 
-namespace Dsw2026Ej15.Data; 
+namespace Dsw2026Ej15.Data;
 
-public class PersistenceInMemory: IPersistence
+public class PersistenceInMemory : IPersistence
 {
-    private List<Speciality> _specialities = [];
-    private List<Doctor> _doctors = []; 
+    private readonly List<Doctor> _doctors;
+    private List<Speciality> _specialities;
 
     public PersistenceInMemory()
     {
-        LoadSpecialities(); 
+        _doctors = new List<Doctor>();
+        _specialities = new List<Speciality>();
+
+        LoadSpecialities().Wait();
     }
 
-    private void LoadSpecialities()
+   
+    private async Task LoadSpecialities()
     {
         try
         {
-            string jsonPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sources", "specialities.json");
-            var json = File.ReadAllText(jsonPath);
-            var specialities = JsonSerializer.Deserialize<List<SpecialityDto>>(json, new JsonSerializerOptions()
+            
+            var json = await File.ReadAllTextAsync("specialities.json");
+
+            var specialities = JsonSerializer.Deserialize<List<Speciality>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+            if (specialities != null)
             {
-                PropertyNameCaseInsensitive = true
-            }) ?? [];
-            _specialities = [.. specialities.Select(s => new Speciality(s.Name, s.Description, s.Id))]; 
-
+                _specialities = specialities;
+            }
         }
-        catch (Exception)
+        catch (FileNotFoundException)
         {
-
+         
+            _specialities = new List<Speciality>();
         }
     }
-}
 
+    public IEnumerable<Doctor> GetAllDoctors() => _doctors;
+
+    public void AddDoctor(Doctor doctor) => _doctors.Add(doctor);
+
+    public Doctor GetDoctorById(Guid id) => _doctors.FirstOrDefault(d => d.Id == id);
+
+    public IEnumerable<Speciality> GetAllSpecialities() => _specialities;
+}
 

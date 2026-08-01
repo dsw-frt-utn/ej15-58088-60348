@@ -1,38 +1,34 @@
+using Microsoft.EntityFrameworkCore;
 using Dsw2026Ej15.Data;
-using Dsw2026Ej15.Domain.Interfaces; 
+using Dsw2026Ej15.Api.Middlewares;
 
+var builder = WebApplication.CreateBuilder(args);
 
-namespace Dsw2026Ej15.Api
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite("Data Source=hospital.db"));
+
+builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
+
+builder.Services.AddScoped<IPersistence, PersistenceEf>();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
+
+if (app.Environment.IsDevelopment())
 {
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
-
-            //Add services to the container
-
-            builder.Services.AddControllers();
-            builder.Services.AddSwaggerGen();
-            builder.Services.AddSingleton<IPersistence, PersistenceInMemory>();
-
-
-            var app = builder.Build();
-
-            //Configure the HTTP request pipeline
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
-
-            app.UseAuthorization();
-
-            app.MapControllers();
-
-            app.Run();
-        }
-    }
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
+app.UseHttpsRedirection();
+app.UseAuthorization();
 
+app.MapControllers();
+app.MapHealthChecks("/health-check");
+
+app.Run();

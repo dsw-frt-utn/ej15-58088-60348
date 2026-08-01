@@ -8,11 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-<<<<<<< HEAD:Dsw2026Ej15.Api/Dsw2026Ej15.Api.csproj
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
-=======
+
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
->>>>>>> 79d73f87f3b4af5dc5d8a5b48ef9e1027f607892:Dsw2026Ej15/Dsw2026Ej15.Api/Dsw2026Ej15.Api/Dsw2026Ej15.Api.csproj
+
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
   </ItemGroup>
 
